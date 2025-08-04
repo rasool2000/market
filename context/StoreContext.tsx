@@ -176,11 +176,15 @@ export const StoreProvider: React.FC<{children: ReactNode}> = ({ children }) => 
         returnPolicyContent: '',
         orderTrackingTitle: 'تتبع طلبك',
         orderTrackingContent: '',
-        copyrightText: ''
+        copyrightText: '',
+        adminPassword: 'admin123'
     });
     
     // السمة
     const [theme, setTheme] = useState<'light' | 'dark'>('light');
+    
+    // حالة تسجيل الدخول للإدارة
+    const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
 
     // تحميل البيانات من التخزين المحلي
     useEffect(() => {
@@ -228,6 +232,12 @@ export const StoreProvider: React.FC<{children: ReactNode}> = ({ children }) => 
                 ...storeAppearance,
                 ...parsed
             });
+        }
+        
+        // تحميل حالة تسجيل الدخول
+        const adminLoggedIn = localStorage.getItem('adminLoggedIn');
+        if (adminLoggedIn === 'true') {
+            setIsAdminLoggedIn(true);
         }
     }, []);
 
@@ -612,6 +622,21 @@ export const StoreProvider: React.FC<{children: ReactNode}> = ({ children }) => 
             return newTheme;
         });
     };
+    
+    // وظائف تسجيل الدخول للإدارة
+    const adminLogin = (password: string) => {
+        if (password === storeAppearance.adminPassword) {
+            setIsAdminLoggedIn(true);
+            localStorage.setItem('adminLoggedIn', 'true');
+            return true;
+        }
+        return false;
+    };
+    
+    const adminLogout = () => {
+        setIsAdminLoggedIn(false);
+        localStorage.removeItem('adminLoggedIn');
+    };
 
     // حسابات
     const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
@@ -673,7 +698,12 @@ export const StoreProvider: React.FC<{children: ReactNode}> = ({ children }) => 
             
             // السمة
             theme,
-            toggleTheme
+            toggleTheme,
+            
+            // تسجيل الدخول للإدارة
+            isAdminLoggedIn,
+            adminLogin,
+            adminLogout
         }}>
             {children}
         </StoreContext.Provider>

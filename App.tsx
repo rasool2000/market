@@ -17,13 +17,14 @@ import PrivacyPolicyView from './views/PrivacyPolicyView';
 import TermsOfServiceView from './views/TermsOfServiceView';
 import ReturnPolicyView from './views/ReturnPolicyView';
 import OrderTrackingView from './views/OrderTrackingView';
+import AdminLoginView from './views/AdminLoginView';
 
 type View = 'home' | 'products' | 'productDetail' | 'cart' | 'wishlist' | 'offers' | 'contact' | 'admin' | 'checkout' | 'privacy' | 'terms' | 'return' | 'tracking';
 
 const AppContent: React.FC = () => {
     const [currentView, setCurrentView] = useState<View>('home');
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-    const { theme } = useStore();
+    const { theme, isAdminLoggedIn } = useStore();
 
     React.useEffect(() => {
         if (theme === 'dark') {
@@ -56,7 +57,7 @@ const AppContent: React.FC = () => {
             case 'contact':
                 return <ContactView navigateTo={navigateTo} />;
             case 'admin':
-                return <AdminView navigateTo={navigateTo} />;
+                return isAdminLoggedIn ? <AdminView navigateTo={navigateTo} /> : <AdminLoginView />;
             case 'checkout':
                 return <CheckoutView navigateTo={navigateTo} directProduct={selectedProduct} />;
             case 'privacy':

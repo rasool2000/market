@@ -15,7 +15,8 @@ const AdminView: React.FC<AdminViewProps> = () => {
     products, addProduct, updateProduct, deleteProduct,
     categories, addCategory, updateCategory, deleteCategory,
     storeSettings, updateStoreSettings,
-    storeAppearance, updateStoreAppearance
+    storeAppearance, updateStoreAppearance,
+    adminLogout
   } = useStore();
   // حالة التحميل
   const [isLoading, setIsLoading] = useState(true);
@@ -408,6 +409,12 @@ const AdminView: React.FC<AdminViewProps> = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <h1 className="text-2xl font-bold">لوحة التحكم</h1>
+        <button 
+          onClick={adminLogout}
+          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-sm"
+        >
+          تسجيل خروج
+        </button>
         <div className="flex flex-wrap gap-2">
           <button 
             onClick={() => setActiveTab('products')}
