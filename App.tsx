@@ -73,10 +73,12 @@ const AppContent: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col min-h-screen font-sans text-gray-900 dark:text-gray-100">
+        <div className="flex flex-col min-h-screen font-sans text-gray-900 dark:text-gray-100 w-full overflow-x-hidden">
             <Header navigateTo={navigateTo} />
-            <main className="flex-grow container mx-auto px-4 py-8">
-                {renderView()}
+            <main className="flex-grow w-full px-2 sm:px-4 py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto">
+                    {renderView()}
+                </div>
             </main>
             <Footer navigateTo={navigateTo} />
         </div>

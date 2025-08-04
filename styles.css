@@ -1,4 +1,27 @@
 /* تحسينات عامة للتطبيق */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* إصلاح مشاكل العرض على الهواتف */
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
 .primary {
   background-color: #3B82F6;
 }
