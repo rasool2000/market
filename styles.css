@@ -1,0 +1,115 @@
+/* تحسينات عامة للتطبيق */
+.primary {
+  background-color: #3B82F6;
+}
+
+.primary:hover {
+  background-color: #2563EB;
+}
+
+.bg-primary {
+  background-color: #3B82F6;
+}
+
+.bg-primary:hover {
+  background-color: #2563EB;
+}
+
+.text-primary {
+  color: #3B82F6;
+}
+
+.text-primary:hover {
+  color: #2563EB;
+}
+
+.border-primary {
+  border-color: #3B82F6;
+}
+
+/* تحسينات للإشعارات */
+.notification {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+/* تحسينات للنماذج */
+.form-input {
+  transition: border-color 0.2s ease-in-out;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* تحسينات للأزرار */
+.btn {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* تحسينات للجداول */
+.table-row:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* تحسينات للوضع الداكن */
+.dark .table-row:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* تحسينات للتبويبات */
+.tab-active {
+  background-color: #3B82F6;
+  color: white;
+}
+
+.tab-inactive {
+  background-color: #E5E7EB;
+  color: #374151;
+}
+
+.dark .tab-inactive {
+  background-color: #374151;
+  color: #D1D5DB;
+}
+
+/* تحسينات للبطاقات */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* تحسينات للتحميل */
+.loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}

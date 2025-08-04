@@ -1,0 +1,5 @@
+{
+  "name": "متجر الإلكترون الاحترافي (Pro E-commerce Store)",
+  "description": "An advanced e-commerce platform prototype built with React and Tailwind CSS, featuring product listings, a shopping cart, wishlists, and AI-powered recommendations via the Gemini API. This application demonstrates a modern, responsive user interface for a professional online store.",
+  "requestFramePermissions": []
+}
