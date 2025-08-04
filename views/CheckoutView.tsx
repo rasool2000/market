@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
+import { sanitizeText, validateEmail, validatePhone } from '../utils/sanitizer';
 
 interface CheckoutViewProps {
   navigateTo: (view: 'home' | 'products' | 'productDetail' | 'cart' | 'wishlist') => void;
@@ -28,21 +29,44 @@ const CheckoutView: React.FC<CheckoutViewProps> = ({ navigateTo, directProduct }
   });
   const [orderPlaced, setOrderPlaced] = useState(false);
   
-  // حساب المجموع
-  const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  const shipping = cart.length > 0 ? storeSettings.shippingOptions[0].price : 0;
-  const total = subtotal + shipping;
+  // حساب المجموع مع تحسين الأداء
+  const { subtotal, shipping, total } = useMemo(() => {
+    const sub = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const ship = cart.length > 0 ? storeSettings.shippingOptions[0]?.price || 0 : 0;
+    return {
+      subtotal: sub,
+      shipping: ship,
+      total: sub + ship
+    };
+  }, [cart, storeSettings.shippingOptions]);
   
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    const sanitizedValue = sanitizeText(value);
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }));
   };
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // التحقق من صحة البيانات
+    if (!formData.name?.trim()) {
+      alert('يرجى إدخال الاسم');
+      return;
+    }
+    
+    if (!validateEmail(formData.email || '')) {
+      alert('يرجى إدخال بريد إلكتروني صحيح');
+      return;
+    }
+    
+    if (!validatePhone(formData.phone || '')) {
+      alert('يرجى إدخال رقم هاتف صحيح');
+      return;
+    }
     
     // إنشاء طلب جديد
     addOrder({

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
+import { sanitizeHTML } from '../utils/sanitizer';
 
 const PrivacyPolicyView: React.FC = () => {
   const { storeAppearance } = useStore();
@@ -14,7 +15,7 @@ const PrivacyPolicyView: React.FC = () => {
           
           <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
             <div dangerouslySetInnerHTML={{ 
-              __html: storeAppearance.privacyPolicyContent || `
+              __html: sanitizeHTML(storeAppearance.privacyPolicyContent || `
                 <h2 class="text-xl font-semibold mb-4">جمع المعلومات</h2>
                 <p class="mb-4">نحن نجمع المعلومات التي تقدمها لنا مباشرة عند إنشاء حساب أو إجراء عملية شراء.</p>
                 

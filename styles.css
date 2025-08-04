@@ -6,6 +6,7 @@
 html, body {
   width: 100%;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 /* إصلاح مشاكل العرض على الهواتف */
@@ -20,6 +21,29 @@ html, body {
   .container {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
+  }
+  
+  /* تحسين النصوص على الهواتف */
+  h1 { font-size: 1.5rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  h3 { font-size: 1.125rem !important; }
+  
+  /* تحسين الأزرار على الهواتف */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* تحسين النماذج على الهواتف */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
   }
 }
 .primary {
@@ -134,5 +158,32 @@ html, body {
   }
   50% {
     opacity: .5;
+  }
+}
+
+/* تحسينات الأداء */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* تحسين الصور */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* تحسين الجداول على الهواتف */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  table {
+    min-width: 600px;
   }
 }

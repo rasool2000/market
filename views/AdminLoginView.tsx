@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
+import { sanitizeText, validateEmail } from '../utils/sanitizer';
 
 const AdminLoginView: React.FC = () => {
   const { adminLogin } = useStore();
@@ -8,7 +9,12 @@ const AdminLoginView: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (adminLogin(password)) {
+    const sanitizedPassword = sanitizeText(password);
+    if (!sanitizedPassword) {
+      setError('يرجى إدخال كلمة المرور');
+      return;
+    }
+    if (adminLogin(sanitizedPassword)) {
       setError('');
     } else {
       setError('كلمة المرور غير صحيحة');

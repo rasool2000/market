@@ -1,8 +1,9 @@
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
+import { sanitizeText } from '../utils/sanitizer';
 
 interface ProductsViewProps {
     navigateTo: (view: 'productDetail' | 'checkout', product: Product) => void;
@@ -18,8 +19,9 @@ const ProductsView: React.FC<ProductsViewProps> = ({ navigateTo }) => {
     const categoryOptions = ['all', ...categories.map(c => c.name)];
 
     const filteredAndSortedProducts = useMemo(() => {
+        const sanitizedSearchTerm = sanitizeText(searchTerm.toLowerCase());
         let filteredProducts = products.filter(product =>
-            product.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+            product.name.toLowerCase().includes(sanitizedSearchTerm) &&
             (selectedCategory === 'all' || product.category === selectedCategory) &&
             product.price <= priceRange
         );
@@ -48,7 +50,7 @@ const ProductsView: React.FC<ProductsViewProps> = ({ navigateTo }) => {
                             placeholder="اسم المنتج..."
                             className="w-full p-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary"
                             value={searchTerm}
-                            onChange={e => setSearchTerm(e.target.value)}
+                            onChange={useCallback((e) => setSearchTerm(sanitizeText(e.target.value)), [])}
                         />
                     </div>
 

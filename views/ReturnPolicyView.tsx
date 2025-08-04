@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
+import { sanitizeHTML } from '../utils/sanitizer';
 
 const ReturnPolicyView: React.FC = () => {
   const { storeAppearance } = useStore();
@@ -14,7 +15,7 @@ const ReturnPolicyView: React.FC = () => {
           
           <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
             <div dangerouslySetInnerHTML={{ 
-              __html: storeAppearance.returnPolicyContent || `
+              __html: sanitizeHTML(storeAppearance.returnPolicyContent || `
                 <h2 class="text-xl font-semibold mb-4">مدة الإرجاع</h2>
                 <p class="mb-4">يمكن إرجاع المنتجات خلال 30 يوماً من تاريخ الشراء.</p>
                 

@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo, useCallback } from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { CartIcon, HeartIcon, FilledHeartIcon } from './icons/Icons';
@@ -10,24 +10,34 @@ interface ProductCardProps {
     navigateTo: (view: 'productDetail' | 'checkout', product: Product) => void;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({ product, navigateTo }) => {
+const ProductCard: React.FC<ProductCardProps> = memo(({ product, navigateTo }) => {
     const { addToCart, toggleWishlist, isInWishlist } = useStore();
     const isWishlisted = isInWishlist(product.id);
 
-    const handleAddToCart = (e: React.MouseEvent) => {
+    const handleAddToCart = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
         addToCart(product, 1, product.colors[0] || 'N/A', product.sizes[0] || 'N/A');
-    };
+    }, [addToCart, product]);
 
-    const handleToggleWishlist = (e: React.MouseEvent) => {
+    const handleToggleWishlist = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
         toggleWishlist(product);
-    };
+    }, [toggleWishlist, product]);
 
     return (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden group transition-transform transform hover:-translate-y-2 cursor-pointer" onClick={() => navigateTo('productDetail', product)}>
             <div className="relative">
-                <img src={product.imageUrl} alt={product.name} className="w-full h-64 object-cover" loading="lazy"/>
+                <img 
+                    src={product.imageUrl} 
+                    alt={product.name} 
+                    className="w-full h-64 object-cover transition-opacity duration-300" 
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = 'https://via.placeholder.com/300x256?text=صورة+غير+متوفرة';
+                    }}
+                />
                 <div className="absolute top-2 left-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded">عرض خاص</div>
                 <button
                     onClick={handleToggleWishlist}
@@ -57,6 +67,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, navigateTo }) => {
             </div>
         </div>
     );
-};
+});
+
+ProductCard.displayName = 'ProductCard';
 
 export default ProductCard;

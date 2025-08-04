@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
@@ -10,7 +10,7 @@ interface HomeViewProps {
 
 const HomeView: React.FC<HomeViewProps> = ({ navigateTo }) => {
     const { products, storeAppearance } = useStore();
-    const featuredProducts = products.slice(0, 4);
+    const featuredProducts = useMemo(() => products.slice(0, 4), [products]);
 
     return (
         <div>
